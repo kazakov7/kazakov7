@@ -1,8 +1,6 @@
 name: Refresh public README cards
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '24 3 * * *'
 permissions:
   contents: write
 concurrency:
