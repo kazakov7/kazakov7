@@ -13,10 +13,10 @@ PORTRAIT = json.loads((OUT / "portrait.json").read_text())
 ICONS = json.loads((OUT / "icons.json").read_text())
 W = 780
 CSS = """
-:root{--bg:#160d0e;--edge:#382023;--text:#f7e7df;--dim:#d2b4ab;--grid:#2e1a1c;--tile:#241517;--red:#ff3a47;--soft:#bd2937;--shadow:#631e28;--hl:#ff8b85}
-@media(prefers-color-scheme:light){:root{--bg:#f9f0e8;--edge:#ead7cc;--text:#321e21;--dim:#755250;--grid:#eee0d9;--tile:#f2e5dc;--red:#d6192b;--soft:#ac2233;--shadow:#d87f80;--hl:#a01929}}
-.bg{fill:var(--bg);stroke:var(--edge)} .tile{fill:var(--tile);stroke:var(--edge)} .grid{fill:var(--grid)} .red{fill:var(--red)} .soft{fill:var(--soft)} .shadow{fill:var(--shadow)} .highlight{fill:var(--hl)}
-.label{fill:var(--text)} .dim{fill:var(--dim)} .rose{fill:var(--red)} .rail{fill:none;stroke:var(--soft);stroke-width:2}
+:root{--bg:#0b1510;--edge:#234b34;--text:#e4f8e9;--dim:#a9c8b3;--grid:#172e20;--tile:#101f16;--accent:#4bef87;--soft:#28ad61;--shadow:#1b623b;--hl:#a0ffbd}
+@media(prefers-color-scheme:light){:root{--bg:#f0faf2;--edge:#b8d8c2;--text:#13281b;--dim:#45644f;--grid:#d9ebde;--tile:#e7f5eb;--accent:#08773a;--soft:#186638;--shadow:#8fbd9e;--hl:#064d25}}
+.bg{fill:var(--bg);stroke:var(--edge)} .tile{fill:var(--tile);stroke:var(--edge)} .grid{fill:var(--grid)} .accent{fill:var(--accent)} .soft{fill:var(--soft)} .shadow{fill:var(--shadow)} .highlight{fill:var(--hl)}
+.label{fill:var(--text)} .dim{fill:var(--dim)} .accent-text{fill:var(--accent)} .rail{fill:none;stroke:var(--soft);stroke-width:2}
 text{font-family:ui-monospace,SFMono-Regular,Consolas,Liberation Mono,monospace}
 @keyframes cycle{0%,4%{opacity:.17} 22%,83%{opacity:1} 94%,100%{opacity:.17}}
 @keyframes spark{0%,11%,90%,100%{opacity:0} 4%,7%{opacity:.64}}
@@ -39,7 +39,7 @@ def animated(body, delay=0, cls="anim"):
     return f'<g class="{cls}" style="animation-delay:{delay:.2f}s">{body}</g>'
 
 def section(title, command):
-    return square(22,18,9,"red")+text(40,28,title,16,bold=True)+text(758,28,command,13,"dim",anchor="end")
+    return square(22,18,9,"accent")+text(40,28,title,16,bold=True)+text(758,28,command,13,"dim",anchor="end")
 
 def svg(name, title, body, h, w=W):
     (OUT / (name+".svg")).write_text(
@@ -55,13 +55,13 @@ def block_word(word,x,y):
     "I":["11111","00100","00100","00100","00100","00100","11111"],
     "N":["10001","11001","10101","10011","10001","10001","10001"]}
     return "".join(square(x+i*16,y+j*16,13,"grid") for i in range(31) for j in range(7))+ "".join(
-       animated(square(x+(n*6+k)*16,y+j*16,13,"red"), ((n*5+k+j*3)%15)*.055)
+       animated(square(x+(n*6+k)*16,y+j*16,13,"accent"), ((n*5+k+j*3)%15)*.055)
        if c=="1" else animated(square(x+(n*6+k)*16,y+j*16,13,"shadow"),((n+k+j)%6)*.065,"spark") if (n*11+k*5+j*3)%7==0 else ""
        for n,a in enumerate(word) for j,row in enumerate(glyphs[a]) for k,c in enumerate(row))
 
 def hero():
-    palette=("#210e17","#44131e","#781b2b","#ab2438","#d93046","#f35a65","#ff8b83","#ffe1b9")
-    light=("#50131d","#7f1928","#a32233","#bf2f40","#d64954","#e87578","#f1aaa2","#f7e1d1")
+    palette=("#0c2317","#17412a","#22613d","#2f8553","#3eb269","#57d684","#87eea4","#d7ffe2")
+    light=("#1c4930","#286742","#338458","#409f66","#57b87b","#79cc94","#a3dfb5","#d0f1da")
     style="<style>"+ "".join(f".p{i}{{fill:{c}}}" for i,c in enumerate(palette))+"@media(prefers-color-scheme:light){"+ "".join(f".p{i}{{fill:{c}}}" for i,c in enumerate(light))+"}</style>"
     bands = []
     for y, row in enumerate(PORTRAIT):
@@ -71,7 +71,7 @@ def hero():
         bands.append(animated("".join(f'<path class="p{value}" d="{path}"/>' for value,path in by_color.items()), (y%13)*.05))
     grid = "".join(bands)
     svg("hero","Kevin. Backend-focused full-stack engineer. Applied AI. Seoul, South Korea.", style+grid+block_word("KEVIN",239,24)+
-        text(239,162,"Backend-focused full-stack engineer",23,bold=True)+square(239,180,9,"red")+text(257,189,"Applied AI   /   Seoul, South Korea   /   @kazakov7",15,"dim"),225)
+        text(239,162,"Backend-focused full-stack engineer",23,bold=True)+square(239,180,9,"accent")+text(257,189,"Applied AI   /   Seoul, South Korea   /   @kazakov7",15,"dim"),225)
 
 def about():
     lines=[
@@ -84,7 +84,7 @@ def about():
     out=section("about","git log --oneline")+ '<path class="rail anim" d="M28 62 V202"/>'
     for i,(tag,line) in enumerate(lines):
         y=65+i*34
-        out+=animated(square(22,y-10,12,"red")+text(48,y,tag,15,"rose",True)+text(115,y,line,16),i*.16)
+        out+=animated(square(22,y-10,12,"accent")+text(48,y,tag,15,"accent-text",True)+text(115,y,line,16),i*.16)
     svg("about","About Kevin: full-stack projects, AI prototypes, and deployment",out,225)
 
 def stack():
@@ -104,8 +104,8 @@ def stack():
         y = 46 + i * 94
         is_ai = index == "04"
         out += rect(22,y,736,180 if is_ai else 84,"tile",7)
-        out += animated(square(36,y+15,11,"red"),i*.12)
-        out += text(56,y+25,index,14,"rose",True) + text(91,y+25,title,19,bold=True)
+        out += animated(square(36,y+15,11,"accent"),i*.12)
+        out += text(56,y+25,index,14,"accent-text",True) + text(91,y+25,title,19,bold=True)
         if is_ai:
             out += text(38,y+51,"LLM engineering: LLM APIs / RAG",17,bold=True)
             out += text(38,y+76,"LLM fine-tuning: Gemma / LoRA / QLoRA / PEFT",17,bold=True)
@@ -132,7 +132,7 @@ def stats():
         rows=min(6,max(1,round(6*(n/max_count)**.35))) if n else 0
         for j in range(6):
             for k in range(8):
-                out+=square(x+14+k*14,55+j*10,8,"grid") if j<6-rows else animated(square(x+14+k*14,55+j*10,8,"red"),(.1*i+(5-j)*.09))
+                out+=square(x+14+k*14,55+j*10,8,"grid") if j<6-rows else animated(square(x+14+k*14,55+j*10,8,"accent"),(.1*i+(5-j)*.09))
     svg("stats","Public commits, pull requests, issues, received stars and owned repositories",out,201)
 
 def language():
@@ -170,7 +170,7 @@ def streak():
         if d.day<=7 and d.month!=first["month"] and (row==0 or i==0):
             out+=text(x,53,d.strftime("%b"),11,"dim")
             first["month"]=d.month
-        cls=["grid","shadow","soft","red","highlight"][max(0,min(4,level))]
+        cls=["grid","shadow","soft","accent","highlight"][max(0,min(4,level))]
         sq=square(x,65+row*13.65,10,cls)
         out+=animated(sq,i*.004) if d.isoformat() in best else sq
     out+=text(24,183,f"Longest streak in this calendar: {len(best)} days",17,bold=True)
@@ -188,16 +188,16 @@ PROJECTS=[
 def projects():
     svg("projects","Projects",section("projects","git remote -v"),42)
     for index,key,title,desc,tags in PROJECTS:
-        body=animated(square(17,16,9,"red"))+text(34,26,index,13,"rose",True)+text(364,24,"VIEW REPO >",12,"dim",anchor="end")+text(17,57,title,20,bold=True)+text(17,82,desc,14)+text(17,108,tags,12,"dim")
+        body=animated(square(17,16,9,"accent"))+text(34,26,index,13,"accent-text",True)+text(364,24,"VIEW REPO >",12,"dim",anchor="end")+text(17,57,title,20,bold=True)+text(17,82,desc,14)+text(17,108,tags,12,"dim")
         svg("project-"+key,title+": "+desc,body,124,380)
 
 def links_footer():
     svg("links","Find Kevin on GitHub and view projects and portfolio",section("links","open profiles & demos"),42)
     for key,label in [("github","GitHub"),("portfolio","Portfolio"),("live","AURORA demo")]:
-        svg("link-"+key,label,animated(square(16,20,11,"red"))+text(37,31,label,19,bold=True)+text(230,31,"↗",20,"rose",anchor="end"),52,245)
+        svg("link-"+key,label,animated(square(16,20,11,"accent"))+text(37,31,label,19,bold=True)+text(230,31,"↗",20,"accent-text",anchor="end"),52,245)
     out=section("git push origin main","profile ready")
     out+="".join(square(22+k*18,48,14,"grid") for k in range(41))
-    out+=animated("".join(square(22+k*18,48,14,"red") for k in range(41)),0,"meter")
+    out+=animated("".join(square(22+k*18,48,14,"accent") for k in range(41)),0,"meter")
     out+=text(22,90,"Everything up-to-date",17,bold=True)
     svg("footer","Everything up-to-date",out,106)
 

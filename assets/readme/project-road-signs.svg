@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 124" width="380" height="124" role="img" aria-labelledby="title"><title id="title">Korean Road Sign Studio: Bilingual sign detection dashboard</title><style>
-:root{--bg:#160d0e;--edge:#382023;--text:#f7e7df;--dim:#d2b4ab;--grid:#2e1a1c;--tile:#241517;--red:#ff3a47;--soft:#bd2937;--shadow:#631e28;--hl:#ff8b85}
-@media(prefers-color-scheme:light){:root{--bg:#f9f0e8;--edge:#ead7cc;--text:#321e21;--dim:#755250;--grid:#eee0d9;--tile:#f2e5dc;--red:#d6192b;--soft:#ac2233;--shadow:#d87f80;--hl:#a01929}}
-.bg{fill:var(--bg);stroke:var(--edge)} .tile{fill:var(--tile);stroke:var(--edge)} .grid{fill:var(--grid)} .red{fill:var(--red)} .soft{fill:var(--soft)} .shadow{fill:var(--shadow)} .highlight{fill:var(--hl)}
-.label{fill:var(--text)} .dim{fill:var(--dim)} .rose{fill:var(--red)} .rail{fill:none;stroke:var(--soft);stroke-width:2}
+:root{--bg:#0b1510;--edge:#234b34;--text:#e4f8e9;--dim:#a9c8b3;--grid:#172e20;--tile:#101f16;--accent:#4bef87;--soft:#28ad61;--shadow:#1b623b;--hl:#a0ffbd}
+@media(prefers-color-scheme:light){:root{--bg:#f0faf2;--edge:#b8d8c2;--text:#13281b;--dim:#45644f;--grid:#d9ebde;--tile:#e7f5eb;--accent:#08773a;--soft:#186638;--shadow:#8fbd9e;--hl:#064d25}}
+.bg{fill:var(--bg);stroke:var(--edge)} .tile{fill:var(--tile);stroke:var(--edge)} .grid{fill:var(--grid)} .accent{fill:var(--accent)} .soft{fill:var(--soft)} .shadow{fill:var(--shadow)} .highlight{fill:var(--hl)}
+.label{fill:var(--text)} .dim{fill:var(--dim)} .accent-text{fill:var(--accent)} .rail{fill:none;stroke:var(--soft);stroke-width:2}
 text{font-family:ui-monospace,SFMono-Regular,Consolas,Liberation Mono,monospace}
 @keyframes cycle{0%,4%{opacity:.17} 22%,83%{opacity:1} 94%,100%{opacity:.17}}
 @keyframes spark{0%,11%,90%,100%{opacity:0} 4%,7%{opacity:.64}}
@@ -10,4 +10,4 @@ text{font-family:ui-monospace,SFMono-Regular,Consolas,Liberation Mono,monospace}
 @keyframes meter{0%,5%{transform:scaleX(.04)} 27%,86%{transform:scaleX(1)} 100%{transform:scaleX(.04)}}
 .anim{animation:cycle 13s infinite both}.spark{animation:spark 13s infinite both}.flip{transform-box:fill-box;transform-origin:center;animation:flips 13s infinite both}.meter{transform-box:fill-box;transform-origin:left;animation:meter 13s infinite both}
 @media(prefers-reduced-motion:reduce){.anim,.flip,.meter,.spark{animation:none}.spark{opacity:0}}
-</style><rect x="0.5" y="0.5" width="379" height="123" rx="10" class="bg" /><g class="anim" style="animation-delay:0.00s"><rect x="17" y="16" width="9" height="9" rx="1.0" class="red" /></g><text x="34" y="26" class="rose" font-size="13" text-anchor="start" font-weight="700">03</text><text x="364" y="24" class="dim" font-size="12" text-anchor="end">VIEW REPO &gt;</text><text x="17" y="57" class="label" font-size="20" text-anchor="start" font-weight="700">Korean Road Sign Studio</text><text x="17" y="82" class="label" font-size="14" text-anchor="start">Bilingual sign detection dashboard</text><text x="17" y="108" class="dim" font-size="12" text-anchor="start">YOLO / ONNX / React</text></svg>
+</style><rect x="0.5" y="0.5" width="379" height="123" rx="10" class="bg" /><g class="anim" style="animation-delay:0.00s"><rect x="17" y="16" width="9" height="9" rx="1.0" class="accent" /></g><text x="34" y="26" class="accent-text" font-size="13" text-anchor="start" font-weight="700">03</text><text x="364" y="24" class="dim" font-size="12" text-anchor="end">VIEW REPO &gt;</text><text x="17" y="57" class="label" font-size="20" text-anchor="start" font-weight="700">Korean Road Sign Studio</text><text x="17" y="82" class="label" font-size="14" text-anchor="start">Bilingual sign detection dashboard</text><text x="17" y="108" class="dim" font-size="12" text-anchor="start">YOLO / ONNX / React</text></svg>
