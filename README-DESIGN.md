@@ -10,4 +10,4 @@ python3 scripts/build_readme.py
 
 The calendar is read from the public GitHub contribution page. The weekly cells and longest streak apply only to the visible date window. Stats use public GitHub search counts and owned, non-fork public repos; language sizes are aggregated from their language endpoints. Search counts and the calendar are separate views and won't necessarily match. Nothing reads private contributions, repository code, account email, or CV files.
 
-The refresh workflow runs only on the default branch once merged and enabled on the repo. A failed fetch stops the workflow and leaves the existing snapshot in Git. Moving the design onto the GitHub profile itself requires a public repo called `kazakov7` under the `kazakov7` account; `kevin7` is not that special profile repo.
+The refresh workflow can be run manually on the default branch. A failed fetch leaves the existing snapshot in Git. GitHub displays this README on the profile when the public repository name matches the account name.
