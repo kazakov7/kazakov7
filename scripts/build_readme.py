@@ -61,7 +61,7 @@ def block_word(word,x,y):
 
 def hero():
     palette=("#210e17","#44131e","#781b2b","#ab2438","#d93046","#f35a65","#ff8b83","#ffe1b9")
-    light=("#ecdbd2","#d9b5ad","#b97874","#a64c4d","#ac2d3a","#c82c3c","#e76a70","#ffe0bd")
+    light=("#50131d","#7f1928","#a32233","#bf2f40","#d64954","#e87578","#f1aaa2","#f7e1d1")
     style="<style>"+ "".join(f".p{i}{{fill:{c}}}" for i,c in enumerate(palette))+"@media(prefers-color-scheme:light){"+ "".join(f".p{i}{{fill:{c}}}" for i,c in enumerate(light))+"}</style>"
     bands = []
     for y, row in enumerate(PORTRAIT):
