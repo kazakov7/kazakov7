@@ -1,9 +1,19 @@
 <!-- Public profile README. The SVGs are generated from scripts/build_readme.py. -->
-<p align="center"><img src="assets/readme/hero.svg" alt="Kevin | Full-stack developer and applied AI engineer | Seoul, South Korea" width="780"></p>
+<p align="center"><img src="assets/readme/hero.svg" alt="Kevin | Backend-focused full-stack engineer | Applied AI | Seoul, South Korea" width="780"></p>
 
 <p align="center"><img src="assets/readme/about.svg" alt="About: AURORA travel marketplace, NestJS backend, EMILIA AI tutor, and computer vision prototypes" width="780"></p>
 
-<p align="center"><img src="assets/readme/stack.svg" alt="Stack: TypeScript, React, Next.js, Node.js, NestJS, GraphQL, Python, Docker" width="780"></p>
+<p align="center"><img src="assets/readme/stack.svg" alt="Four skill areas with project examples: Frontend, Backend and Data, Deploy, and Applied AI" width="780"></p>
+
+<details>
+<summary>Read the stack and project examples as text</summary>
+
+- **Frontend:** React, Next.js, TypeScript. I built AURORA’s multilingual travel search and booking interface.
+- **Backend & data:** NestJS, Express, GraphQL, REST, MongoDB, WebSocket. In AURORA I implemented booking logic, validated AI search filters on the backend, and built live chat. ELIF Book Store shows Express and REST.
+- **Deploy:** Docker, AWS EC2, NGINX, Vercel. AURORA’s API runs on AWS EC2; its Next.js frontend is hosted on Vercel.
+- **Applied AI:** LLM APIs, Python, OpenCV, YOLO, ONNX, and LoRA. Korean Road Sign Studio runs sign detection in the browser. EMILIA AI explores LoRA for a Korean tutor, and Lumina Eye uses OpenCV for an eye-closure prototype.
+
+</details>
 
 <p align="center"><img src="assets/readme/stats.svg" alt="Snapshot of Kevin's public GitHub commits, pull requests, issues, received stars and owned repositories" width="780"></p>
 
@@ -32,7 +42,7 @@
 <details>
 <summary>Project notes and text version</summary>
 
-**Kevin · Full-stack developer / applied AI · South Korea**
+**Kevin · Backend-focused full-stack engineer · Applied AI · South Korea**
 
 I work across React and Next.js interfaces, NestJS APIs, data models, deployment, and applied AI.
 

@@ -70,8 +70,8 @@ def hero():
             by_color[val] += f"M{23+x*4.65:.2f} {20+y*4.65:.2f}h4.15v4.15h-4.15z"
         bands.append(animated("".join(f'<path class="p{value}" d="{path}"/>' for value,path in by_color.items()), (y%13)*.05))
     grid = "".join(bands)
-    svg("hero","Kevin. Full-stack developer and applied AI engineer in South Korea.", style+grid+block_word("KEVIN",239,24)+
-        text(239,162,"Full-stack developer / applied AI",25,bold=True)+square(239,180,9,"red")+text(257,189,"Seoul, South Korea  /  @kazakov7",16,"dim"),225)
+    svg("hero","Kevin. Backend-focused full-stack engineer. Applied AI. Seoul, South Korea.", style+grid+block_word("KEVIN",239,24)+
+        text(239,162,"Backend-focused full-stack engineer",23,bold=True)+square(239,180,9,"red")+text(257,189,"Applied AI   /   Seoul, South Korea   /   @kazakov7",15,"dim"),225)
 
 def about():
     lines=[
@@ -88,13 +88,31 @@ def about():
     svg("about","About Kevin: full-stack projects, AI prototypes, and deployment",out,225)
 
 def stack():
-    tech=[("TypeScript","typescript","#3178c6"),("React","react","#169dc0"),("Next.js","nextdotjs","#85858c"),("Node.js","nodedotjs","#459341"),("NestJS","nestjs","#e0234e"),("GraphQL","graphql","#e535ab"),("Python","python","#3776ab"),("Docker","docker","#2496ed")]
-    out=section("stack","ls ./toolbox")
-    for i,(label,icon,color) in enumerate(tech):
-        x=22+i*93
-        sign=f'<path fill="{color}" d="{ICONS[icon]}"/>' if icon in ICONS else ""
-        out+=rect(x,48,85,82,"tile",7)+animated(f'<g transform="translate({x+27},65) scale(1.25)">{sign}</g>'+text(x+42,117,label,12,"label",True,"middle"),i*.12,"flip")
-    svg("stack","TypeScript, React, Next.js, Node.js, NestJS, GraphQL, Python and Docker",out,151)
+    groups = [
+        ("01", "Frontend", "React · Next.js · TypeScript",
+         "AURORA: multilingual travel search and booking UI.", ("react", "typescript")),
+        ("02", "Backend & Data", "NestJS · Express · GraphQL · REST · MongoDB · WebSocket",
+         "AURORA: booking rules, AI search filters and live chat.", ("nestjs", "graphql")),
+        ("03", "Deploy", "Docker · AWS EC2 · NGINX · Vercel",
+         "AURORA: API deployed on EC2; Next.js frontend on Vercel.", ("docker", "nextdotjs")),
+        ("04", "Applied AI", "LLM APIs · Python · OpenCV · YOLO / ONNX · LoRA",
+         "Road Sign Studio: sign detection runs in the browser.", ("python",)),
+    ]
+    colors = {"typescript":"#3178c6","react":"#169dc0","nextdotjs":"#85858c",
+              "nestjs":"#e0234e","graphql":"#e535ab","python":"#3776ab","docker":"#2496ed"}
+    out = section("stack", "tools + what I built")
+    for i, (index, title, tech, proof, icons) in enumerate(groups):
+        y = 46 + i * 94
+        out += rect(22,y,736,84,"tile",7)
+        out += animated(square(36,y+15,11,"red"),i*.12)
+        out += text(56,y+25,index,14,"rose",True) + text(91,y+25,title,19,bold=True)
+        out += text(38,y+49,tech,17,bold=True) + text(38,y+71,proof,16,"dim")
+        for j, icon in enumerate(icons):
+            if icon in ICONS:
+                x = 723 - (len(icons)-1-j)*32
+                body = f'<g transform="translate({x},{y+11}) scale(.84)"><path fill="{colors[icon]}" d="{ICONS[icon]}"/></g>'
+                out += animated(body,(i+j)*.12,"flip")
+    svg("stack","Skills by area with real examples: Frontend, Backend and Data, Deploy, Applied AI",out,430)
 
 def stats():
     counts=DATA["counts"]
