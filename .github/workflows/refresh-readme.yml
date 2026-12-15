@@ -1,0 +1,30 @@
+name: Refresh public README cards
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '24 3 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: readme-cards-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh public data and rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/update_readme_data.py
+          python3 scripts/build_readme.py
+      - name: Commit refreshed images
+        run: |
+          git diff --quiet -- assets/readme && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- assets/readme
+          git commit -m "Refresh public README cards"
+          git push
