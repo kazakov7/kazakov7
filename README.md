@@ -3,7 +3,7 @@
 
 <p align="center"><img src="assets/readme/about.svg" alt="About: AURORA travel marketplace, NestJS backend, EMILIA AI tutor, and computer vision prototypes" width="780"></p>
 
-<p align="center"><img src="assets/readme/stack.svg" alt="Four skill areas with project examples: Frontend, Backend and Data, Deploy, and Applied AI" width="780"></p>
+<p align="center"><img src="assets/readme/stack.svg" alt="Four skill areas with project examples: Frontend, Backend and Data, Deploy, and Applied AI with LLM fine-tuning, RAG, machine learning and deep learning" width="780"></p>
 
 <details>
 <summary>Read the stack and project examples as text</summary>
@@ -11,7 +11,9 @@
 - **Frontend:** React, Next.js, TypeScript. I built AURORA’s multilingual travel search and booking interface.
 - **Backend & data:** NestJS, Express, GraphQL, REST, MongoDB, WebSocket. In AURORA I implemented booking logic, validated AI search filters on the backend, and built live chat. ELIF Book Store shows Express and REST.
 - **Deploy:** Docker, AWS EC2, NGINX, Vercel. AURORA’s API runs on AWS EC2; its Next.js frontend is hosted on Vercel.
-- **Applied AI:** LLM APIs, Python, OpenCV, YOLO, ONNX, and LoRA. Korean Road Sign Studio runs sign detection in the browser. EMILIA AI explores LoRA for a Korean tutor, and Lumina Eye uses OpenCV for an eye-closure prototype.
+- **LLM engineering:** LLM API integration and retrieval-augmented generation (RAG). In AURORA, I integrated an LLM with backend-validated search filters; that flow is separate from RAG.
+- **LLM fine-tuning:** Gemma, LoRA/QLoRA, PEFT. EMILIA AI uses fine-tuned adapters for a Korean tutor for Uzbek speakers.
+- **Machine learning, deep learning & computer vision:** Python, PyTorch, OpenCV, YOLO, ONNX. In Korean Road Sign Studio, I fine-tuned YOLO and ran inference in the browser with ONNX. Lumina Eye is an OpenCV eye-closure prototype.
 
 </details>
 
