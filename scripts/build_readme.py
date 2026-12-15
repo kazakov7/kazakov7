@@ -95,24 +95,32 @@ def stack():
          "AURORA: booking rules, AI search filters and live chat.", ("nestjs", "graphql")),
         ("03", "Deploy", "Docker · AWS EC2 · NGINX · Vercel",
          "AURORA: API deployed on EC2; Next.js frontend on Vercel.", ("docker", "nextdotjs")),
-        ("04", "Applied AI", "LLM APIs · Python · OpenCV · YOLO / ONNX · LoRA",
-         "Road Sign Studio: sign detection runs in the browser.", ("python",)),
+        ("04", "Applied AI", None, None, ("python",)),
     ]
     colors = {"typescript":"#3178c6","react":"#169dc0","nextdotjs":"#85858c",
               "nestjs":"#e0234e","graphql":"#e535ab","python":"#3776ab","docker":"#2496ed"}
     out = section("stack", "tools + what I built")
     for i, (index, title, tech, proof, icons) in enumerate(groups):
         y = 46 + i * 94
-        out += rect(22,y,736,84,"tile",7)
+        is_ai = index == "04"
+        out += rect(22,y,736,180 if is_ai else 84,"tile",7)
         out += animated(square(36,y+15,11,"red"),i*.12)
         out += text(56,y+25,index,14,"rose",True) + text(91,y+25,title,19,bold=True)
-        out += text(38,y+49,tech,17,bold=True) + text(38,y+71,proof,16,"dim")
+        if is_ai:
+            out += text(38,y+51,"LLM engineering: LLM APIs / RAG",17,bold=True)
+            out += text(38,y+76,"LLM fine-tuning: Gemma / LoRA / QLoRA / PEFT",17,bold=True)
+            out += text(38,y+101,"Machine Learning / Deep Learning: Python / PyTorch",17,bold=True)
+            out += text(38,y+126,"Computer vision: OpenCV / YOLO / ONNX",17,bold=True)
+            out += text(38,y+151,"EMILIA AI: Gemma adapters for a Korean language tutor.",15,"dim")
+            out += text(38,y+170,"Road Sign Studio: fine-tuned YOLO; ONNX in the browser.",15,"dim")
+        else:
+            out += text(38,y+49,tech,17,bold=True) + text(38,y+71,proof,16,"dim")
         for j, icon in enumerate(icons):
             if icon in ICONS:
                 x = 723 - (len(icons)-1-j)*32
                 body = f'<g transform="translate({x},{y+11}) scale(.84)"><path fill="{colors[icon]}" d="{ICONS[icon]}"/></g>'
                 out += animated(body,(i+j)*.12,"flip")
-    svg("stack","Skills by area with real examples: Frontend, Backend and Data, Deploy, Applied AI",out,430)
+    svg("stack","Skills by area with real examples: Frontend, Backend and Data, Deploy, Applied AI including RAG, LLM fine-tuning, machine learning and deep learning",out,526)
 
 def stats():
     counts=DATA["counts"]
