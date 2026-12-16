@@ -90,37 +90,47 @@ def about():
 def stack():
     groups = [
         ("01", "Frontend", (
-            "React · Next.js · TypeScript · Apollo Client",
+            "React · Next.js · TypeScript · Redux · Apollo Client",
         ), (
             ("FAMORA", "Timed TOPIK exams with pause/resume and listening audio."),
             ("FAMORA", "Learner UI in Uzbek, English and Korean; exam admin."),
             ("AURORA", "Travel search and booking across languages."),
         )),
         ("02", "Backend & Data", (
-            "NestJS · GraphQL · PostgreSQL · Prisma",
-            "MongoDB · Express · REST · Socket.IO",
+            "Node.js · NestJS · Express · GraphQL · REST",
+            "PostgreSQL · Prisma · MongoDB · Mongoose · Aggregation",
+            "JWT · RBAC · WebSocket · Socket.IO",
         ), (
             ("FAMORA", "In-progress attempts stay on their original exam version."),
             ("FAMORA", "Transactional TOPIK imports; reruns don't duplicate exams."),
             ("AURORA", "Booking rules, live chat and Stripe test payments."),
         )),
         ("03", "Cloud, Auth & Media", (
-            "Docker · AWS EC2 · NGINX · Vercel · Cloudflare R2",
+            "AWS EC2 · Docker · NGINX · Linux · PM2",
+            "Vercel · Cloudflare R2 · API testing",
         ), (
             ("FAMORA", "Signed media URLs and Google / Telegram sign-in."),
             ("AURORA", "Containerized API on EC2; Next.js frontend on Vercel."),
         )),
-        ("04", "Applied AI", (
-            "LLM APIs · RAG · fine-tuning: Gemma / LoRA / QLoRA / PEFT",
-            "Machine learning & deep learning · Python · PyTorch",
-            "Computer vision · OpenCV · YOLO · ONNX",
+        ("04", "LLM, NLP & RAG", (
+            "Python · Hugging Face Transformers · FastAPI",
+            "NLP · LLM APIs · RAG · AI agents",
+            "Fine-tuning · Gemma · LoRA / QLoRA · PEFT",
         ), (
+            ("RAG", "Document Q&A: chunk, embed, retrieve and generate."),
+            ("FASTAPI", "Async inference APIs with request validation."),
+            ("EMILIA", "Fine-tuned Gemma adapters for a Korean tutor."),
             ("AURORA", "LLM extracts search filters; backend validates them."),
-            ("EMILIA", "Fine-tuned Gemma adapters for a Korean language tutor."),
+        )),
+        ("05", "Machine Learning & Computer Vision", (
+            "PyTorch · CNNs · OpenCV · YOLO · ONNX",
+            "NumPy · Pandas · preprocessing & evaluation",
+        ), (
             ("ROAD SIGN", "Fine-tuned YOLO runs in the browser with ONNX."),
+            ("LUMINA", "OpenCV prototype detects prolonged eye closure."),
         )),
     ]
-    out = section("stack / what I built", "$ show --project-evidence")
+    out = section("stack / what I built", "$ show --stack --evidence")
     y = 46
     for i, (index, title, technologies, examples) in enumerate(groups):
         h = 63 + (len(technologies) - 1) * 22 + len(examples) * 26
@@ -135,7 +145,7 @@ def stack():
             out += text(89,baseline,project,13,"accent-text",True,anchor="middle")
             out += text(155,baseline,proof,16)
         y += h+10
-    svg("stack","Skills backed by projects: FAMORA TOPIK exams, AURORA booking, EMILIA AI fine-tuning and browser computer vision",out,y+7)
+    svg("stack","Stack: frontend, backend and data, infrastructure, LLM and RAG, machine learning and computer vision. Examples from FAMORA, AURORA and EMILIA.",out,y+7)
 
 def stats():
     counts=DATA["counts"]

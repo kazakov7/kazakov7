@@ -3,17 +3,17 @@
 
 <p align="center"><img src="assets/readme/about.svg" alt="About: AURORA travel marketplace, NestJS backend, EMILIA AI tutor, and computer vision prototypes" width="780"></p>
 
-<p align="center"><img src="assets/readme/stack.svg" alt="Stack and project evidence: FAMORA TOPIK exams, AURORA booking, EMILIA AI fine-tuning and browser computer vision" width="780"></p>
+<p align="center"><img src="assets/readme/stack.svg" alt="Five skill areas: frontend, backend and data, cloud, LLM and RAG, and machine learning with FAMORA, AURORA and EMILIA examples" width="780"></p>
 
 <details>
 <summary>Read the stack and project examples as text</summary>
 
-- **Frontend:** React, Next.js, TypeScript, Apollo Client. [FAMORA](https://github.com/kazakov7/famora-korean-frontend) has a timed TOPIK exam player with listening audio, pause/resume and saved answers. Its learner interface supports Uzbek, English and Korean, and the admin panel manages exam drafts and publishing. [AURORA](https://github.com/kazakov7/AURORA) has multilingual travel search and booking.
-- **Backend & data:** NestJS, GraphQL, PostgreSQL, Prisma, MongoDB, Express, REST and Socket.IO. [FAMORA’s API](https://github.com/kazakov7/famora-korean-backend) keeps in-progress attempts on the exam version they started with. The TOPIK importer publishes in transactions and can rerun without duplicating exams. AURORA implements booking rules, live chat and Stripe test payments. ELIF Book Store shows Express and REST.
-- **Cloud, auth & media:** Docker, AWS EC2, NGINX, Vercel and Cloudflare R2. FAMORA serves exam media via signed URLs and supports Google and Telegram sign-in. AURORA’s containerized API runs on EC2; its Next.js frontend is hosted on Vercel.
-- **LLM engineering:** LLM API integration and retrieval-augmented generation (RAG). In AURORA, I integrated an LLM with backend-validated search filters; that flow is separate from RAG.
+- **Frontend:** React, Next.js, TypeScript, Redux, Apollo Client and responsive UI. [FAMORA](https://github.com/kazakov7/famora-korean-frontend) has a timed TOPIK exam player with listening audio, pause/resume and saved answers. Its learner interface supports Uzbek, English and Korean, and the admin panel manages exam drafts and publishing. [AURORA](https://github.com/kazakov7/AURORA) has multilingual travel search and booking.
+- **Backend & data:** Node.js, NestJS, Express, GraphQL, REST, PostgreSQL, Prisma, MongoDB, Mongoose, aggregation pipelines, JWT, RBAC, WebSocket and Socket.IO. [FAMORA’s API](https://github.com/kazakov7/famora-korean-backend) keeps in-progress attempts on the exam version they started with. The TOPIK importer publishes in transactions and can rerun without duplicating exams. AURORA implements booking rules, live chat and Stripe test payments. ELIF Book Store shows Express and REST.
+- **Cloud, auth & media:** AWS EC2, Docker, NGINX, Linux, PM2, Vercel, Cloudflare R2 and API testing. FAMORA serves exam media via signed URLs and supports Google and Telegram sign-in. AURORA’s containerized API runs on EC2; its Next.js frontend is hosted on Vercel.
+- **LLM, NLP & RAG:** Python, Hugging Face Transformers, FastAPI, LLM APIs and AI agents. I built document Q&A with chunking, embeddings, retrieval and grounded generation, plus asynchronous inference APIs with request validation. I evaluated response accuracy, retrieval relevance and inference latency. AURORA uses a separate LLM search flow with backend-validated filters.
 - **LLM fine-tuning:** Gemma, LoRA/QLoRA, PEFT. EMILIA AI uses fine-tuned adapters for a Korean tutor for Uzbek speakers.
-- **Machine learning, deep learning & computer vision:** Python, PyTorch, OpenCV, YOLO, ONNX. In Korean Road Sign Studio, I fine-tuned YOLO and ran inference in the browser with ONNX. Lumina Eye is an OpenCV eye-closure prototype.
+- **Machine learning, deep learning & computer vision:** Python, PyTorch, CNNs, OpenCV, YOLO and ONNX, with NumPy and pandas for preprocessing and analysis. In Korean Road Sign Studio, I fine-tuned YOLO and ran inference in the browser with ONNX. Lumina Eye is an OpenCV eye-closure prototype.
 
 </details>
 
