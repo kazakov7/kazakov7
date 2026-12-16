@@ -89,38 +89,53 @@ def about():
 
 def stack():
     groups = [
-        ("01", "Frontend", "React · Next.js · TypeScript",
-         "AURORA: multilingual travel search and booking UI.", ("react", "typescript")),
-        ("02", "Backend & Data", "NestJS · Express · GraphQL · REST · MongoDB · WebSocket",
-         "AURORA: booking rules, AI search filters and live chat.", ("nestjs", "graphql")),
-        ("03", "Deploy", "Docker · AWS EC2 · NGINX · Vercel",
-         "AURORA: API deployed on EC2; Next.js frontend on Vercel.", ("docker", "nextdotjs")),
-        ("04", "Applied AI", None, None, ("python",)),
+        ("01", "Frontend", (
+            "React · Next.js · TypeScript · Apollo Client",
+        ), (
+            ("FAMORA", "Timed TOPIK exams with pause/resume and listening audio."),
+            ("FAMORA", "Learner UI in Uzbek, English and Korean; exam admin."),
+            ("AURORA", "Travel search and booking across languages."),
+        )),
+        ("02", "Backend & Data", (
+            "NestJS · GraphQL · PostgreSQL · Prisma",
+            "MongoDB · Express · REST · Socket.IO",
+        ), (
+            ("FAMORA", "In-progress attempts stay on their original exam version."),
+            ("FAMORA", "Transactional TOPIK imports; reruns don't duplicate exams."),
+            ("AURORA", "Booking rules, live chat and Stripe test payments."),
+        )),
+        ("03", "Cloud, Auth & Media", (
+            "Docker · AWS EC2 · NGINX · Vercel · Cloudflare R2",
+        ), (
+            ("FAMORA", "Signed media URLs and Google / Telegram sign-in."),
+            ("AURORA", "Containerized API on EC2; Next.js frontend on Vercel."),
+        )),
+        ("04", "Applied AI", (
+            "LLM APIs · RAG · fine-tuning: Gemma / LoRA / QLoRA / PEFT",
+            "Machine learning & deep learning · Python · PyTorch",
+            "Computer vision · OpenCV · YOLO · ONNX",
+        ), (
+            ("AURORA", "LLM extracts search filters; backend validates them."),
+            ("EMILIA", "Fine-tuned Gemma adapters for a Korean language tutor."),
+            ("ROAD SIGN", "Fine-tuned YOLO runs in the browser with ONNX."),
+        )),
     ]
-    colors = {"typescript":"#3178c6","react":"#169dc0","nextdotjs":"#85858c",
-              "nestjs":"#e0234e","graphql":"#e535ab","python":"#3776ab","docker":"#2496ed"}
-    out = section("stack", "tools + what I built")
-    for i, (index, title, tech, proof, icons) in enumerate(groups):
-        y = 46 + i * 94
-        is_ai = index == "04"
-        out += rect(22,y,736,180 if is_ai else 84,"tile",7)
+    out = section("stack / what I built", "$ show --project-evidence")
+    y = 46
+    for i, (index, title, technologies, examples) in enumerate(groups):
+        h = 63 + (len(technologies) - 1) * 22 + len(examples) * 26
+        out += rect(22,y,736,h,"tile",7)
         out += animated(square(36,y+15,11,"accent"),i*.12)
-        out += text(56,y+25,index,14,"accent-text",True) + text(91,y+25,title,19,bold=True)
-        if is_ai:
-            out += text(38,y+51,"LLM engineering: LLM APIs / RAG",17,bold=True)
-            out += text(38,y+76,"LLM fine-tuning: Gemma / LoRA / QLoRA / PEFT",17,bold=True)
-            out += text(38,y+101,"Machine Learning / Deep Learning: Python / PyTorch",17,bold=True)
-            out += text(38,y+126,"Computer vision: OpenCV / YOLO / ONNX",17,bold=True)
-            out += text(38,y+151,"EMILIA AI: Gemma adapters for a Korean language tutor.",15,"dim")
-            out += text(38,y+170,"Road Sign Studio: fine-tuned YOLO; ONNX in the browser.",15,"dim")
-        else:
-            out += text(38,y+49,tech,17,bold=True) + text(38,y+71,proof,16,"dim")
-        for j, icon in enumerate(icons):
-            if icon in ICONS:
-                x = 723 - (len(icons)-1-j)*32
-                body = f'<g transform="translate({x},{y+11}) scale(.84)"><path fill="{colors[icon]}" d="{ICONS[icon]}"/></g>'
-                out += animated(body,(i+j)*.12,"flip")
-    svg("stack","Skills by area with real examples: Frontend, Backend and Data, Deploy, Applied AI including RAG, LLM fine-tuning, machine learning and deep learning",out,526)
+        out += text(56,y+25,index,14,"accent-text",True) + text(91,y+25,title,20,bold=True)
+        for j, tech in enumerate(technologies):
+            out += text(38,y+51+j*22,tech,17,bold=True)
+        for j,(project, proof) in enumerate(examples):
+            baseline = y+77+(len(technologies)-1)*22+j*26
+            out += rect(38,baseline-14,102,20,"grid",4)
+            out += text(89,baseline,project,13,"accent-text",True,anchor="middle")
+            out += text(155,baseline,proof,16)
+        y += h+10
+    svg("stack","Skills backed by projects: FAMORA TOPIK exams, AURORA booking, EMILIA AI fine-tuning and browser computer vision",out,y+7)
 
 def stats():
     counts=DATA["counts"]
